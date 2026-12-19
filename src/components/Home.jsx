@@ -492,13 +492,21 @@ import ErrorBoundary from "../components/ErrorBoundary";
 const Home = () => {
   const [news, setNews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [newsError, setNewsError] = useState(false);
 
   useEffect(() => {
     const getNews = async () => {
       setLoading(true);
-      const articles = await fetchWomenSafetyNews();
-      setNews(articles);
-      setLoading(false);
+      setNewsError(false);
+      try {
+        const articles = await fetchWomenSafetyNews();
+        setNews(articles);
+      } catch (error) {
+        console.error("Failed to fetch women safety news:", error);
+        setNewsError(true);
+      } finally {
+        setLoading(false);
+      }
     };
 
     getNews();
@@ -539,6 +547,10 @@ const Home = () => {
           </h2>
           {loading ? (
             <p className="text-center text-gray-600">Loading news...</p>
+          ) : newsError ? (
+            <p className="text-center text-gray-600">
+              News is temporarily unavailable. Please try again later.
+            </p>
           ) : news.length > 0 ? (
             <div className="flex overflow-x-auto space-x-4 sm:space-x-6 px-4 sm:px-6 pb-4 scrollbar-hide">
               {news.slice(0, 10).map((item, index) => (
@@ -552,7 +564,7 @@ const Home = () => {
                   <img
                     src={
                       item.urlToImage ||
-                      "https://via.placeholder.com/300x200?text=No+Image"
+                      "/images/safety_awareness.jpg"
                     }
                     alt={item.title}
                     className="w-full h-40 sm:h-48 object-cover rounded-t-2xl"

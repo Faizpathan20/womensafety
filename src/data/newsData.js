@@ -1,30 +1,22 @@
 export const fetchWomenSafetyNews = async () => {
-  try {
-    const res = await fetch(
-      "https://saurav.tech/NewsAPI/top-headlines/category/general/in.json"
-    );
-    const data = await res.json();
-
-    // ✅ Filter women & safety related articles
-    const filtered = data.articles.filter((article) => {
-      const text = `${article.title} ${article.description}`.toLowerCase();
-      return (
-        text.includes("women") ||
-        text.includes("girl") ||
-        text.includes("female") ||
-        text.includes("crime") ||
-        text.includes("safety") ||
-        text.includes("harassment") ||
-        text.includes("protection") ||
-        text.includes("security")
-      );
-    });
-
-    return filtered;
-  } catch (err) {
-    console.error("Failed to fetch news:", err);
-    return [];
+  const response = await fetch("/.netlify/functions/women-safety-news");
+  if (!response.ok) {
+    throw new Error(`News request failed with status ${response.status}`);
   }
+
+  const data = await response.json();
+  if (!Array.isArray(data.results)) {
+    throw new Error("News service returned an invalid response");
+  }
+
+  return data.results
+    .filter((article) => article.title && article.link)
+    .map((article) => ({
+      title: article.title,
+      url: article.link,
+      source: {
+        name: article.source_name || "News",
+      },
+      urlToImage: article.image_url || null,
+    }));
 };
-
-
