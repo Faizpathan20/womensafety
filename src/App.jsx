@@ -26,7 +26,7 @@ import AlertButton from "./components/AlertButton";
 import Home from "./components/Home";
 import RightsSection from "./components/RightsSection";
 import ChatBox from "./components/ChatBox";
-import Consulting from "./components/consulting";
+import Consulting from "./components/Consulting";
 
 function App() {
   return (
