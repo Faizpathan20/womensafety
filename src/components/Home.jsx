@@ -552,34 +552,43 @@ const Home = () => {
               News is temporarily unavailable. Please try again later.
             </p>
           ) : news.length > 0 ? (
-            <div className="flex overflow-x-auto space-x-4 sm:space-x-6 px-4 sm:px-6 pb-4 scrollbar-hide">
-              {news.slice(0, 10).map((item, index) => (
-                <a
-                  key={index}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-[260px] sm:min-w-[300px] bg-white rounded-2xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex-shrink-0"
-                >
-                  <img
-                    src={
-                      item.urlToImage ||
-                      "/images/safety_awareness.jpg"
-                    }
-                    alt={item.title}
-                    className="w-full h-40 sm:h-48 object-cover rounded-t-2xl"
-                  />
-                  <div className="p-3 sm:p-4">
-                    <h3 className="text-pink-600 font-semibold text-xs sm:text-sm mb-1 line-clamp-1">
-                      {item.source.name}
-                    </h3>
-                    <p className="text-gray-800 font-medium text-sm sm:text-base line-clamp-2">
-                      {item.title}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
+            <>
+              <p className="text-center text-sm text-gray-500 mb-3">
+                Scroll sideways or swipe to see more news →
+              </p>
+              <div
+                tabIndex={0}
+                aria-label="Scrollable women safety news"
+                className="flex flex-nowrap snap-x snap-mandatory overflow-x-auto overscroll-x-contain gap-4 sm:gap-6 px-4 sm:px-6 pb-6 touch-pan-x focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-600"
+              >
+                {news.slice(0, 10).map((item, index) => (
+                  <a
+                    key={index}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-w-[260px] sm:min-w-[300px] snap-start bg-white rounded-2xl shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex-shrink-0"
+                  >
+                    <img
+                      src={
+                        item.urlToImage ||
+                        "/images/safety_awareness.jpg"
+                      }
+                      alt={item.title}
+                      className="w-full h-40 sm:h-48 object-cover rounded-t-2xl"
+                    />
+                    <div className="p-3 sm:p-4">
+                      <h3 className="text-pink-600 font-semibold text-xs sm:text-sm mb-1 line-clamp-1">
+                        {item.source.name}
+                      </h3>
+                      <p className="text-gray-800 font-medium text-sm sm:text-base line-clamp-2">
+                        {item.title}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </>
           ) : (
             <p className="text-center text-gray-600">No safety news found.</p>
           )}
