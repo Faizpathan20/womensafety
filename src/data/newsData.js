@@ -10,13 +10,13 @@ export const fetchWomenSafetyNews = async () => {
   }
 
   return data.results
-    .filter((article) => article.title && article.link)
+    .filter((article) => article.title && article.url)
     .map((article) => ({
       title: article.title,
-      url: article.link,
+      url: article.url,
       source: {
-        name: article.source_name || "News",
+        name: article.source?.name || article.source_name || "News",
       },
-      urlToImage: article.image_url || null,
+      urlToImage: article.media?.image_url || article.image_url || null,
     }));
 };
